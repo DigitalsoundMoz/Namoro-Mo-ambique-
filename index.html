@@ -1,1 +1,370 @@
 
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8b2457">
+<title>NAMORO MOÇAMBIQUE</title>
+
+<style>
+:root {
+  --primary: #a52b62;
+  --dark: #35152b;
+  --light: #fff5f9;
+  --text: #30232b;
+  --muted: #786b73;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: var(--light);
+}
+header {
+  background: white;
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px #00000012;
+}
+.logo { font-size: 21px; font-weight: bold; color: var(--primary); }
+nav { display: flex; gap: 15px; align-items: center; }
+nav button, .btn {
+  border: 0;
+  background: var(--primary);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+nav button.secondary { background: white; color: var(--primary); }
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(140deg,#571a3d,#b93670);
+  color: white;
+}
+.hero h1 { font-size: clamp(30px,6vw,48px); margin: 0 0 15px; }
+.hero p { font-size: 18px; line-height: 1.6; }
+main { max-width: 850px; margin: 30px auto; padding: 0 16px; }
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px #0000000d;
+  margin-bottom: 25px;
+}
+.card h2 { color: var(--primary); margin-top: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+label { display: block; font-weight: bold; margin: 12px 0 7px; }
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ded4da;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+textarea { min-height: 85px; resize: vertical; }
+form button { width: 100%; margin-top: 20px; }
+.message { margin-top: 15px; line-height: 1.5; }
+.hidden { display: none !important; }
+footer { text-align: center; padding: 25px; color: var(--muted); }
+@media(max-width:600px) {
+  header { padding: 14px; }
+  nav { gap: 7px; }
+  nav button { padding: 10px; font-size: 12px; }
+  .grid { grid-template-columns: 1fr; gap: 5px; }
+  .hero { padding: 45px 17px; }
+  .card { padding: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">❤️ NAMORO MOÇAMBIQUE</div>
+  <nav>
+    <button class="secondary" onclick="showSection('loginSection')">Entrar</button>
+    <button onclick="showSection('registerSection')">Cadastrar</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Encontra alguém especial</h1>
+  <p>Amizades, relacionamentos e encontros.<br>
+  Ligações verdadeiras começam aqui!</p>
+  <button class="btn" onclick="showSection('registerSection')">
+    Criar minha conta
+  </button>
+</section>
+
+<main>
+
+<section class="card" id="registerSection">
+  <h2>Criar uma conta</h2>
+  <p>Preenche os teus dados para começar.</p>
+
+  <form id="registerForm">
+    <label>Nome completo</label>
+    <input id="displayName" required maxlength="100"
+      placeholder="O teu nome completo">
+
+    <label>Data de nascimento</label>
+    <input id="birthDate" type="date" required>
+
+    <div class="grid">
+      <div>
+        <label>O teu sexo</label>
+        <select id="gender" required>
+          <option value="">Selecionar</option>
+          <option value="homem">Homem</option>
+          <option value="mulher">Mulher</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+      <div>
+        <label>Procuras</label>
+        <select id="seeking" required>
+          <option value="">Selecionar</option>
+          <option value="homem">Homem</option>
+          <option value="mulher">Mulher</option>
+          <option value="todos">Todos</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Província</label>
+    <select id="province" required>
+      <option value="">Escolher província</option>
+      <option>Cabo Delgado</option>
+      <option>Gaza</option>
+      <option>Inhambane</option>
+      <option>Manica</option>
+      <option>Maputo Cidade</option>
+      <option>Maputo Província</option>
+      <option>Nampula</option>
+      <option>Niassa</option>
+      <option>Sofala</option>
+      <option>Tete</option>
+      <option>Zambézia</option>
+    </select>
+
+    <label>Cidade ou distrito</label>
+    <input id="city" required placeholder="Ex.: Nacala-Porto">
+
+    <label>Email</label>
+    <input id="registerEmail" type="email" required
+      placeholder="teuemail@gmail.com">
+
+    <label>Palavra-passe</label>
+    <input id="registerPassword" type="password"
+      minlength="8" required placeholder="Mínimo 8 caracteres">
+
+    <label>Confirmar palavra-passe</label>
+    <input id="confirmPassword" type="password"
+      minlength="8" required>
+
+    <button class="btn" type="submit" id="registerButton">
+      Criar conta
+    </button>
+    <div class="message" id="registerMessage"></div>
+  </form>
+</section>
+
+<section class="card hidden" id="loginSection">
+  <h2>Entrar na minha conta</h2>
+  <form id="loginForm">
+    <label>Email</label>
+    <input id="loginEmail" type="email" required>
+    <label>Palavra-passe</label>
+    <input id="loginPassword" type="password" required>
+    <button class="btn" type="submit" id="loginButton">Entrar</button>
+    <div class="message" id="loginMessage"></div>
+  </form>
+</section>
+
+<section class="card hidden" id="accountSection">
+  <h2>Minha conta</h2>
+  <p id="accountMessage"></p>
+  <button class="btn" id="logoutButton">Terminar sessão</button>
+</section>
+
+</main>
+
+<footer>
+  NAMORO MOÇAMBIQUE © 2026<br>
+  Relacionamentos, amizades e encontros.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  function message(id, text, color) {
+    $(id).textContent = text;
+    $(id).style.color = color || "#a52b62";
+  }
+
+  window.showSection = function(id) {
+    ["registerSection","loginSection","accountSection"]
+      .forEach(section => $(section).classList.add("hidden"));
+    $(id).classList.remove("hidden");
+  };
+
+  const config = window.SUPABASE_CONFIG;
+
+  if (!config || !config.url || !config.key ||
+      !window.supabase || !window.supabase.createClient) {
+    message("registerMessage",
+      "A ligação ao Supabase ainda precisa de ser configurada.",
+      "red");
+    return;
+  }
+
+  const db = window.supabase.createClient(config.url, config.key);
+
+  async function checkAccount(user) {
+    const { data, error } = await db
+      .from("profiles")
+      .select("display_name,account_status")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error || !data) {
+      showSection("accountSection");
+      $("accountMessage").textContent =
+        "Não foi possível consultar o teu perfil. Contacta o suporte.";
+      return;
+    }
+
+    showSection("accountSection");
+
+    if (data.account_status === "approved") {
+      $("accountMessage").textContent =
+        "Bem-vindo(a), " + data.display_name +
+        "! A tua conta está aprovada.";
+    } else if (data.account_status === "pending") {
+      $("accountMessage").textContent =
+        "Olá, " + data.display_name +
+        "! A tua conta aguarda aprovação da administração.";
+    } else {
+      $("accountMessage").textContent =
+        "A tua conta encontra-se bloqueada. Contacta a administração.";
+    }
+  }
+
+  $("registerForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = $("registerButton");
+    const name = $("displayName").value.trim();
+    const birth = $("birthDate").value;
+    const password = $("registerPassword").value;
+    const confirm = $("confirmPassword").value;
+
+    if (password !== confirm) {
+      message("registerMessage","As palavras-passe não coincidem.","red");
+      return;
+    }
+
+    const birthDate = new Date(birth + "T00:00:00");
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const beforeBirthday =
+      today.getMonth() < birthDate.getMonth() ||
+      (today.getMonth() === birthDate.getMonth() &&
+       today.getDate() < birthDate.getDate());
+
+    if (beforeBirthday) age--;
+
+    if (!birth || age < 18 || age > 120) {
+      message("registerMessage",
+        "É necessário ter pelo menos 18 anos para criar uma conta.","red");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "A criar conta...";
+    message("registerMessage","A processar o cadastro...");
+
+    try {
+      const { data, error } = await db.auth.signUp({
+        email: $("registerEmail").value.trim(),
+        password,
+        options: {
+          data: {
+            display_name: name,
+            birth_date: birth
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      message("registerMessage",
+        data.session
+          ? "Conta criada! Já podes entrar."
+          : "Conta criada! Verifica o teu email para confirmar o registo.",
+        "green");
+
+      $("registerForm").reset();
+
+    } catch (error) {
+      message("registerMessage",error.message,"red");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Criar conta";
+    }
+  });
+
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const button = $("loginButton");
+    button.disabled = true;
+    button.textContent = "A entrar...";
+
+    try {
+      const { data, error } = await db.auth.signInWithPassword({
+        email: $("loginEmail").value.trim(),
+        password: $("loginPassword").value
+      });
+
+      if (error) throw error;
+
+      await checkAccount(data.user);
+
+    } catch (error) {
+      message("loginMessage",error.message,"red");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Entrar";
+    }
+  });
+
+  $("logoutButton").addEventListener("click", async () => {
+    await db.auth.signOut();
+    showSection("loginSection");
+  });
+
+  db.auth.getSession().then(({data}) => {
+    if (data.session) checkAccount(data.session.user);
+  });
+
+})();
+</script>
+
+</body>
+  </html>
+  
