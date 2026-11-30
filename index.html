@@ -273,9 +273,23 @@ window.showSection = showSection;
 const config = window.SUPABASE_CONFIG;
 console.log("CONFIG:", window.SUPABASE_CONFIG);
 console.log("SUPABASE:", window.supabase);
-if (!config || !config.url || !config.key ||
-    !window.supabase || !window.supabase.createClient) {
+if (!window.supabase || !window.supabase.createClient) {
+  message(
+    "registerMessage",
+    "ERRO: A biblioteca Supabase não carregou.",
+    "red"
+  );
+  return;
+}
 
+if (!config || !config.url || !config.key) {
+  message(
+    "registerMessage",
+    "ERRO: A configuração do Supabase não foi carregada.",
+    "red"
+  );
+  return;
+  }
   showMessage(
     "registerMessage",
     "Erro de configuração. Verifica a ligação ao Supabase no config.js.",
