@@ -78,10 +78,32 @@ a{color:var(--primary)}
 
 <header>
   <div class="logo">❤️ NAMORO MOÇAMBIQUE</div>
-  <nav>
-    <button class="secondary" onclick="showSection('loginSection')">Entrar</button>
-    <button onclick="showSection('registerSection')">Cadastrar</button>
-  </nav>
+
+<nav>
+  <button
+    type="button"
+    class="secondary"
+    onclick="
+      document.getElementById('registerSection').classList.add('hidden');
+      document.getElementById('accountSection').classList.add('hidden');
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('loginSection').scrollIntoView({behavior:'smooth'});
+    ">
+    Entrar
+  </button>
+
+  <button
+    type="button"
+    onclick="
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('accountSection').classList.add('hidden');
+      document.getElementById('registerSection').classList.remove('hidden');
+      document.getElementById('registerSection').scrollIntoView({behavior:'smooth'});
+    ">
+    Cadastrar
+  </button>
+</nav>
+
 </header>
 
 <section class="hero">
