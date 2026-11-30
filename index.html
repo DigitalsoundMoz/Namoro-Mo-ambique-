@@ -270,29 +270,22 @@ function showSection(id) {
 
 window.showSection = showSection;
 
+
 const config = window.SUPABASE_CONFIG;
-console.log("CONFIG:", window.SUPABASE_CONFIG);
-console.log("SUPABASE:", window.supabase);
+
 if (!window.supabase || !window.supabase.createClient) {
-  message(
+  showMessage(
     "registerMessage",
-    "ERRO: A biblioteca Supabase não carregou.",
+    "ERRO: A biblioteca Supabase não carregou. Atualiza a página.",
     "red"
   );
   return;
 }
 
 if (!config || !config.url || !config.key) {
-  message(
-    "registerMessage",
-    "ERRO: A configuração do Supabase não foi carregada.",
-    "red"
-  );
-  return;
-  }
   showMessage(
     "registerMessage",
-    "Erro de configuração. Verifica a ligação ao Supabase no config.js.",
+    "ERRO: Verifica a configuração do Supabase no config.js.",
     "red"
   );
   return;
