@@ -362,52 +362,40 @@ async function loadAccount(user) {
   }
 
   const status = String(data.account_status || "").toLowerCase();
+  const role = String(data.role || "").toLowerCase();
 
-if (status === "approved" && data.role === "admin") {
+  if (status === "approved" && role === "admin") {
 
-  $("accountMessage").textContent =
-    "Bem-vindo, " + data.display_name +
-    "! A tua conta de ADMINISTRADOR está aprovada.";
+    $("accountMessage").textContent =
+      "Bem-vindo, " + data.display_name +
+      "! A tua conta de ADMINISTRADOR está aprovada.";
 
-  $("approvedArea").classList.add("hidden");
+    $("approvedArea").classList.add("hidden");
 
-} else if (status === "approved") {
+  } else if (status === "approved") {
 
-  $("accountMessage").textContent =
-    "Bem-vindo(a), " + data.display_name +
-    "! A tua conta está aprovada.";
-
-  $("approvedArea").classList.remove("hidden");
-  await loadPreferences(user.id);
-
-} else if (status === "pending") {
-
-  $("accountMessage").textContent =
-    "Olá, " + data.display_name +
-    "! A tua conta aguarda aprovação.";
-
-} else {
-
-  $("accountMessage").textContent =
-    "A tua conta está bloqueada. Contacta a administração.";
-}
     $("accountMessage").textContent =
       "Bem-vindo(a), " + data.display_name +
       "! A tua conta está aprovada.";
 
     $("approvedArea").classList.remove("hidden");
+
     await loadPreferences(user.id);
 
   } else if (status === "pending") {
+
     $("accountMessage").textContent =
       "Olá, " + data.display_name +
-      "! O teu cadastro foi recebido. Aguarda a aprovação da administração.";
+      "! A tua conta aguarda aprovação.";
 
   } else {
+
     $("accountMessage").textContent =
-      "A tua conta está bloqueada ou não aprovada. Contacta a administração.";
+      "A tua conta está bloqueada. Contacta a administração.";
+
   }
 }
+
 
 async function loadPreferences(userId) {
   const { data, error } = await db
