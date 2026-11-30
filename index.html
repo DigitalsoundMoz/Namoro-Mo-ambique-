@@ -271,7 +271,8 @@ function showSection(id) {
 window.showSection = showSection;
 
 const config = window.SUPABASE_CONFIG;
-
+console.log("CONFIG:", window.SUPABASE_CONFIG);
+console.log("SUPABASE:", window.supabase);
 if (!config || !config.url || !config.key ||
     !window.supabase || !window.supabase.createClient) {
 
