@@ -271,12 +271,13 @@ function showSection(id) {
 window.showSection = showSection;
 
 
+
 const config = window.SUPABASE_CONFIG;
 
 if (!window.supabase || !window.supabase.createClient) {
   showMessage(
     "registerMessage",
-    "ERRO: A biblioteca Supabase não carregou. Atualiza a página.",
+    "ERRO: A biblioteca Supabase não carregou.",
     "red"
   );
   return;
@@ -285,7 +286,7 @@ if (!window.supabase || !window.supabase.createClient) {
 if (!config || !config.url || !config.key) {
   showMessage(
     "registerMessage",
-    "ERRO: Verifica a configuração do Supabase no config.js.",
+    "ERRO: Configuração do Supabase não encontrada.",
     "red"
   );
   return;
@@ -297,6 +298,7 @@ const db = window.supabase.createClient(
 );
 
 let currentUser = null;
+
 
 function calculateAge(birth) {
   const parts = birth.split("-").map(Number);
