@@ -376,11 +376,15 @@ const { data, error } = await db
     .eq("id", user.id)
     .maybeSingle();
 
-  if (error || !data) {
-    $("accountMessage").textContent =
-      "Não foi possível encontrar o teu perfil. Verifica o cadastro e a configuração do Supabase.";
-    console.error(error);
-    return;
+if (error || !data) {
+  console.error("ERRO AO CARREGAR PERFIL:", error);
+
+  $("accountMessage").textContent = error
+    ? "Erro Supabase: " + error.message +
+      " | Código: " + error.code
+    : "Perfil não encontrado para o ID: " + user.id;
+
+  return;
   }
 
   const status = String(data.account_status || "").toLowerCase();
