@@ -418,9 +418,13 @@ async function syncProfile(user) {
 async function loadAccount(user) {
   currentUser = user;
 
-  showSection("accountSection");
-  $("approvedArea").classList.add("hidden");
-  $("accountMessage").textContent = "A carregar o teu perfil...";
+showSection("accountSection");
+
+$("approvedArea").classList.add("hidden");
+$("adminPanel").classList.add("hidden");
+
+$("accountMessage").textContent =
+  "A carregar o teu perfil...";
 
 const { data, error } = await db
     .from("profiles")
@@ -442,13 +446,17 @@ if (error || !data) {
   const status = String(data.account_status || "").toLowerCase();
   const role = String(data.role || "").toLowerCase();
 
-  if (status === "approved" && role === "admin") {
+if (status === "approved" && role === "admin") {
 
     $("accountMessage").textContent =
       "Bem-vindo, " + data.display_name +
       "! A tua conta de ADMINISTRADOR está aprovada.";
 
     $("approvedArea").classList.add("hidden");
+
+    $("adminPanel").classList.remove("hidden");
+
+    await loadAdminUsers();
 
   } else if (status === "approved") {
 
