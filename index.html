@@ -454,9 +454,12 @@ if (status === "approved" && role === "admin") {
 
     $("approvedArea").classList.add("hidden");
 
-    $("adminPanel").classList.remove("hidden");
+$("adminPanel").classList.remove("hidden");
 
-    await loadAdminUsers();
+$("accountMessage").textContent +=
+  " | TESTE: " + $("adminPanel").className;
+
+await loadAdminUsers();
 
   } else if (status === "approved") {
 
