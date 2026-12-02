@@ -217,6 +217,58 @@ autocomplete="current-password">
 <h2>Minha conta</h2>
 <div class="status" id="accountMessage">A carregar...</div>
 
+<div id="adminPanel" class="hidden">
+
+  <div class="card">
+    <h2>❤️ Painel Administrativo</h2>
+    <p class="muted">
+      Gestão da plataforma NAMORO MOÇAMBIQUE.
+    </p>
+
+    <div class="grid">
+      <div class="status">
+        <strong>Total de utilizadores</strong>
+        <h2 id="adminTotal">0</h2>
+      </div>
+
+      <div class="status">
+        <strong>Contas pendentes</strong>
+        <h2 id="adminPending">0</h2>
+      </div>
+
+      <div class="status">
+        <strong>Contas aprovadas</strong>
+        <h2 id="adminApproved">0</h2>
+      </div>
+
+      <div class="status">
+        <strong>Contas bloqueadas</strong>
+        <h2 id="adminBlocked">0</h2>
+      </div>
+    </div>
+
+    <h2>Gestão de utilizadores</h2>
+
+    <input
+      id="adminSearch"
+      type="search"
+      placeholder="Pesquisar por nome..."
+    >
+
+    <button
+      type="button"
+      id="adminRefresh"
+      style="width:100%;margin-top:12px">
+      Atualizar utilizadores
+    </button>
+
+    <div id="adminMessage" class="message"></div>
+
+    <div id="adminUsers" style="margin-top:20px"></div>
+  </div>
+
+</div>
+  
 <div id="approvedArea" class="hidden">
 <h2>As minhas preferências</h2>
 <p class="muted">Define quem gostarias de conhecer.</p>
